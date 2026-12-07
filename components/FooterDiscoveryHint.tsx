@@ -6,6 +6,8 @@ import {
   footerDiscoveryHint,
   footerDiscoveryHintAfter,
   footerDiscoveryHintBefore,
+  footerDiscoveryHoverAfter,
+  footerDiscoveryHoverBefore,
   footerDiscoveryHoverText,
 } from "@/content/site";
 import {
@@ -35,7 +37,8 @@ function CoralMark() {
 
 export function FooterDiscoveryHint() {
   const [active, setActive] = useState(false);
-  const [shown, setShown] = useState(footerDiscoveryHoverText);
+  const [shownBefore, setShownBefore] = useState(footerDiscoveryHoverBefore);
+  const [shownAfter, setShownAfter] = useState(footerDiscoveryHoverAfter);
   const timer = useRef<number | null>(null);
 
   function clearTimer() {
@@ -54,25 +57,41 @@ export function FooterDiscoveryHint() {
     clearTimer();
     setActive(true);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setShown(footerDiscoveryHoverText);
+      setShownBefore(footerDiscoveryHoverBefore);
+      setShownAfter(footerDiscoveryHoverAfter);
       return;
     }
 
     let step = 0;
     timer.current = window.setInterval(() => {
       step += 1;
-      if (hoverScrambleSettled(footerDiscoveryHoverText, step)) {
+      const beforeSettled = hoverScrambleSettled(footerDiscoveryHoverBefore, step);
+      const afterSettled = hoverScrambleSettled(footerDiscoveryHoverAfter, step);
+      if (beforeSettled && afterSettled) {
         clearTimer();
-        setShown(footerDiscoveryHoverText);
+        setShownBefore(footerDiscoveryHoverBefore);
+        setShownAfter(footerDiscoveryHoverAfter);
         return;
       }
-      setShown(
-        hoverScrambleText(
-          footerDiscoveryHoverText,
-          step,
-          glyphAt,
-          HOVER_SCRAMBLE_CYCLES,
-        ),
+      setShownBefore(
+        beforeSettled
+          ? footerDiscoveryHoverBefore
+          : hoverScrambleText(
+              footerDiscoveryHoverBefore,
+              step,
+              glyphAt,
+              HOVER_SCRAMBLE_CYCLES,
+            ),
+      );
+      setShownAfter(
+        afterSettled
+          ? footerDiscoveryHoverAfter
+          : hoverScrambleText(
+              footerDiscoveryHoverAfter,
+              step,
+              glyphAt,
+              HOVER_SCRAMBLE_CYCLES,
+            ),
       );
     }, HOVER_SCRAMBLE_TICK_MS);
   }
@@ -95,7 +114,7 @@ export function FooterDiscoveryHint() {
         <span aria-hidden="true">
           {active ? (
             <>
-              {shown} <CoralMark />
+              {shownBefore} <CoralMark /> {shownAfter}
             </>
           ) : (
             <>

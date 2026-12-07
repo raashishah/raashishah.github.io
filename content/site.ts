@@ -6,7 +6,9 @@ export const nameEasterEggHref =
 export const footerDiscoveryHintBefore = "something";
 export const footerDiscoveryHintAfter = "hidden";
 export const footerDiscoveryHint = `${footerDiscoveryHintBefore} ${footerDiscoveryHintAfter}`;
-export const footerDiscoveryHoverText = "you're perfect, you're cool";
+export const footerDiscoveryHoverBefore = "you're perfect";
+export const footerDiscoveryHoverAfter = "you're cool";
+export const footerDiscoveryHoverText = `${footerDiscoveryHoverBefore} ${footerDiscoveryHoverAfter}`;
 
 export const socialLinks = [
   {

@@ -5,6 +5,8 @@ import {
   footerDiscoveryHint,
   footerDiscoveryHintAfter,
   footerDiscoveryHintBefore,
+  footerDiscoveryHoverAfter,
+  footerDiscoveryHoverBefore,
   footerDiscoveryHoverText,
   cursorProfile,
   footerLinkOrder,
@@ -43,7 +45,9 @@ describe("content/site", () => {
     expect(footerDiscoveryHintBefore).toBe("something");
     expect(footerDiscoveryHintAfter).toBe("hidden");
     expect(footerDiscoveryHint).toBe("something hidden");
-    expect(footerDiscoveryHoverText).toBe("you're perfect, you're cool");
+    expect(footerDiscoveryHoverBefore).toBe("you're perfect");
+    expect(footerDiscoveryHoverAfter).toBe("you're cool");
+    expect(footerDiscoveryHoverText).toBe("you're perfect you're cool");
   });
 
   it("points the Cursor heatmap at the public profile", () => {
